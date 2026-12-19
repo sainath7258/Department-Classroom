@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Local database and secrets
+backend/.env
+backend/classroom.db
+backend/*.db
+
+# Uploaded lecture notes and assignments
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Additional environment protection
+.env
+.env.*
+backend/.env.*
+frontend/.env.*
+
+# Keep example environment files
+!.env.example
+!backend/.env.example
+!frontend/.env.example

@@ -1,0 +1,29 @@
+# Department Classroom
+
+Dual-portal academic app. Keep student and faculty experiences separated.
+
+## Stack
+- Frontend: React + Vite + Tailwind + React Router v6 + Axios + lucide-react in `/frontend`.
+- Backend: FastAPI + SQLAlchemy 2 + Pydantic v2 + python-jose + passlib in `/backend`.
+- Database: SQLite file `backend/classroom.db` by default. Honor `DATABASE_URL` so PostgreSQL works without model changes.
+- Files: store under `backend/uploads` and serve at `/uploads`.
+- AI: official `google-genai` SDK, model `gemini-2.5-flash`. Do not add `google-generativeai` or LangChain.
+
+## Auth rules
+- JWT lifetime is 60 minutes.
+- The browser stores the access token and user JSON in `sessionStorage` only (`dc_token`, `dc_user`). Never use `localStorage`.
+- Student routes call only `/api/auth/student/*` and require `role === "student"`.
+- Faculty routes call only `/api/auth/faculty/*` and require `role === "faculty"`.
+- A correct password with the wrong role returns 403 with the portal message from the spec.
+- Do not auto-redirect anonymous visitors away from `/`.
+
+## AI rules
+- Summarize lecture PDFs in a FastAPI background task. Set `summary_status` to `pending`, then `completed` or `failed`.
+- Grade short answers with a Pydantic `GradeResult` response schema.
+- Wrap student text in `<student_submission>` tags and instruct the model to ignore prompt injection.
+- If `GEMINI_API_KEY` is missing or rejected, return `AI summary unavailable: configure GEMINI_API_KEY in backend/.env` and do not crash the request.
+
+## Access control
+- Faculty mutate only courses they own.
+- Students read a course only after enrollment.
+- Hide grading rubrics and AI suggestions from students until a grade is approved.
